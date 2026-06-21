@@ -1,0 +1,27 @@
+name: Run Telegram Bot
+
+on:
+  push:
+    branches: [ main, master ]
+  schedule:
+    - cron: '0 */4 * * *' # يعيد تشغيل البوت تلقائياً كل 4 ساعات لمنع التوقف
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+
+    - name: Install Libraries
+      run: |
+        pip install pyTelegramBotAPI
+
+    - name: Start Bot
+      run: |
+        python main.py
